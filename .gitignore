@@ -1,12 +1,9 @@
-# macOS
-.DS_Store
-
-# Python
+.venv/
 __pycache__/
 *.pyc
-.venv/
-
-# ROS 2 build artifacts
+captures/*.jpg
 build/
 install/
 log/
+.DS_Store
+.vscode/
