@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <world name="bounded_field">
+    <physics name="minimal" type="ignored"><max_step_size>0.01</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <gravity>0 0 0</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <light name="sun" type="directional"><cast_shadows>false</cast_shadows><pose>0 0 12 0 0 0</pose><diffuse>0.9 0.9 0.9 1</diffuse><direction>0.1 0.2 -1</direction></light>
+    <model name="ground"><static>true</static>
+      <!-- 10 m field divided into 1 m visual tiles for VIO texture/features. -->
+      <link name="tiles">
+        <collision name="floor"><geometry><box><size>10 10 0.1</size></box></geometry></collision>
+        <visual name="floor"><geometry><box><size>10 10 0.1</size></box></geometry><material><ambient>0.25 0.32 0.18 1</ambient><diffuse>0.25 0.32 0.18 1</diffuse></material></visual>
+      </link>
+    </model>
+    <!-- Solid boundary walls stop the minimal drone model leaving the field. -->
+    <model name="north_wall"><static>true</static><pose>0 5.1 1 0 0 0</pose><link name="wall"><collision name="c"><geometry><box><size>10.2 0.2 2</size></box></geometry></collision><visual name="v"><geometry><box><size>10.2 0.2 2</size></box></geometry><material><ambient>0.8 0.15 0.1 1</ambient><diffuse>0.8 0.15 0.1 1</diffuse></material></visual></link></model>
+    <model name="south_wall"><static>true</static><pose>0 -5.1 1 0 0 0</pose><link name="wall"><collision name="c"><geometry><box><size>10.2 0.2 2</size></box></geometry></collision><visual name="v"><geometry><box><size>10.2 0.2 2</size></box></geometry></visual></link></model>
+    <model name="east_wall"><static>true</static><pose>5.1 0 1 0 0 0</pose><link name="wall"><collision name="c"><geometry><box><size>0.2 10.2 2</size></box></geometry><visual name="v"><geometry><box><size>0.2 10.2 2</size></box></geometry></visual></link></model>
+    <model name="west_wall"><static>true</static><pose>-5.1 0 1 0 0 0</pose><link name="wall"><collision name="c"><geometry><box><size>0.2 10.2 2</size></box></geometry><visual name="v"><geometry><box><size>0.2 10.2 2</size></box></geometry></visual></link></model>
+    <!-- Replace target.png with your seeded target image; duplicate for three targets. -->
+    <model name="target_a"><static>true</static><pose>-2 0 0.02 0 0 0</pose><link name="link"><visual name="marker"><geometry><box><size>0.35 0.35 0.02</size></box></geometry><material><ambient>0.9 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material></visual></link></model>
+    <model name="target_b"><static>true</static><pose>1 2 0.02 0 0 0</pose><link name="link"><visual name="marker"><geometry><box><size>0.35 0.35 0.02</size></box></geometry><material><ambient>0.1 0.2 0.9 1</ambient><diffuse>0.1 0.2 0.9 1</diffuse></material></visual></link></model>
+    <model name="target_c"><static>true</static><pose>2 -2 0.02 0 0 0</pose><link name="link"><visual name="marker"><geometry><box><size>0.35 0.35 0.02</size></box></geometry><material><ambient>0.9 0.8 0.1 1</ambient><diffuse>0.9 0.8 0.1 1</diffuse></material></visual></link></model>
+  </world>
+</sdf>
